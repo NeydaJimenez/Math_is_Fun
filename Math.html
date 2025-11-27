@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-midth,initial-scale=1"/>
+        <title>Math is Fun</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+            body{ background-color: #fff0f5; font-family:"Comic Sans Ms", cursive;}
+            header { background-color: #ffd1d5; text-align: center; padding: 2rem 0; color:#4d004d;}
+            .card { border-radius:15px; padding:20px; margin-bottom:20px; text-align:center; transition:transform 0.2s;}
+            .card:hover { transform:scale(1.02);}
+            .btn-custom {background-color: #ffdfba; color:#4d004d; font-weight:bold; margin-top:5px;}
+            .result { front-weight:bold; color:#4d004d; margin-top:10px; font-size:1.05rem; opacity:0; transition:opacy 0.35s;}
+            .result.show { opacity:1}
+            input {text-align:center;}
+            p.info { font-size:0.95rem; color:#4d004d; margin-bottom:10px;}
+            .tabla-card { width:90px; margin:4px; padding:6px; border-radius:10px; background-color:#fff7cc; text-align:center;}
+            .small-note { font-size:o.85rem; color:#4d004d; margin-top:6px;}
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <h1>Fun is Math</h1>
+            <p>Aprende mientras juegas con matematicas divertidas</p>
+        </header>
+
+        <main class="container my-5">
+            <div class="row g-4">
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #fff7cc;">
+                       <p class="info">Operaciones basicas:Suma, Resta, Multiplicacion y Division.</p>
+                       <input type="number" id="num1" placerholder="Numero1" class="form-control my-1">
+                       <input type="number" id="num2" placerholder="Numero2" class="form-control my-1">
+                       <div class="mt-2">
+                        <button class="btn btn-custom my-1" onclick="sumar()">Sumar</button>
+                        <button class="btn btn-custom my-1" onclick="restar()">Restar</button>
+                        <button class="btn btn-custom my-1" onclick="multiplicar()">Multiplicar</button>
+                        <button class="btn btn-custom my-1" onclick="dividir()">Dividir</button>
+                       </div>
+                       <div class="result" id="resultadoOperacionm"></div>
+                    </div>
+                </div>
+
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #c3f0ca;">
+                       <p class="info">Adivina el numero Secreto entre el 1 y el 20.</p>
+                       <input type="number" id="guessNumber" placerholder="Tu numero" class="form-control my-2" min="1" max="20">
+                        <button class="btn btn-custom mt-1" onclick="adivina()">Adivinar</button>
+                        <button class="btn btn-secondary mt-2" onclick="reiniciar()">Reiniciar</button>
+                       <div class="result" id="resultadoAdivina"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #ffd1dc;">
+                       <p class="info">Memoriza la operacion y escribe el resultado.</p>
+                       <p id="memoria" style="font-weight:bold;">Nueva Operacion.</p>
+                       <input type="number" id="memoriaRespuesta" placerholder="Resultado" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarM()">Verifica</button>
+                        <button class="btn btn-secondary mt-2" onclick="generarM()">Nuevo</button>
+                       <div class="result" id="resultadoMemoria"></div>
+                    </div>
+                </div>
+
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #d9c9ff;">
+                       <p class="info">Encuentra el numero que falta.</p>
+                       <p id="pregunta" style="font-weight:bold;">Nueva Secuencia.</p>
+                       <input type="number" id="secuencia" placerholder="Numero" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarE()">Verificar</button>
+                        <button class="btn btn-secondary mt-1" onclick="generarE()">Nuevo</button>
+                       <div class="result" id="resultadoAdivina"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class=" col-md-12">
+                    <div class="card" style="background-color: #cce0ff;">
+                       <p class="info">Un Desafio Diferente Cada Dia.</p>
+                       <p id="reto" style="font-weight:bold;">Haz click en "Generer Reto".</p>
+                       <input type="text" id="respuesta" placerholder="Respuestas" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarD()">Verifica</button>
+                        <button class="btn btn-custom mt-1" onclick="generarD()">Generar Reto</button>
+                       <div class="result" id="resultadoReto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <h2 class="text-center mb-4" style="color:#4d004d">Un poco de Matematicas Avazadas</h2>
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #ffd6a5;">
+                       <p class="info">Algebra.</p>
+                       <p id="algebra" style="font-weight:bold; font-size:1.1rem"></p>
+                       <input type="number" id="algebra" placerholder="x" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarA()">Verifica</button>
+                        <button class="btn btn-custom mt-1" onclick="generarA()">Nuevo</button>
+                       <div class="result" id="resultadoAlgebra"></div>
+                    </div>
+                </div>
+
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #c3f0ca;">
+                       <p class="info">Geometria.</p>
+                       <p id="geo" style="font-weight:bold; font-size:1.1rem"></p>
+                       <input type="number" id="geo" placerholder="area" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarG()">Verifica</button>
+                        <button class="btn btn-custom mt-1" onclick="generarG()">Nuevo</button>
+                       <div class="result" id="resultadoGeometria"></div>
+                    </div>
+                </div>
+
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #ffb3ba;">
+                       <p class="info">Ley de Signos.</p>
+                       <p id="algebra" style="font-weight:bold; font-size:1.1rem"></p>
+                       <input type="number" id="signos" placerholder="resultado" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarS()">Verifica</button>
+                        <button class="btn btn-custom mt-1" onclick="generarS()">Nueva</button>
+                       <div class="result" id="resultadoSignos"></div>
+                    </div>
+                </div>
+
+                <div class=" col-md-6">
+                    <div class="card" style="background-color: #fef3bd;">
+                       <p class="info">Derivadas.</p>
+                       <p id="derivadas" style="font-weight:bold; font-size:1.1rem"></p>
+                       <input type="number" id="signos" placerholder="resultado" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarD()">Verifica</button>
+                        <button class="btn btn-custom mt-1" onclick="generarD()">Nueva</button>
+                       <div class="result" id="resultadoDerivadas"></div>
+                    </div>
+                </div>
+
+                 <div class=" col-md-12">
+                    <div class="card" style="background-color: #cdb4db;">
+                       <p class="info">Limites.</p>
+                       <p id="limites" style="font-weight:bold; font-size:1.1rem"></p>
+                       <input type="number" id="signos" placerholder="resultado" class="form-control my-2">
+                        <button class="btn btn-custom mt-1" onclick="verificarL()">Verifica</button>
+                        <button class="btn btn-custom mt-1" onclick="generarL()">Nueva</button>
+                       <div class="result" id="resultadoLimites"></div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-4">
+                    <h2 class="text-center mb-4" style="color:#4d004d">Informacion</h2>
+                    <div class="col-md-2">
+                        <button class="btn btn-custom w-100" onclick="mostrarInfo('Algebra', 'Rama de las Matematicas que estudia estructuras y relaciones abstractas entre numeros e incognitas')">ALGEBRA</button>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-custom w-100" onclick="mostrarInfo('Geometria', 'Estudio de las formas, tamaños y posiciones de figuras en el espacio')">GEOMETRIA</button>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-custom w-100" onclick="mostrarInfo('Ley de Signos', 'Reglas que determinan el signo de un producto o cociente segun los signos de los factores')">LEY DE SIGNOS</button>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-custom w-100" onclick="mostrarInfo('Derivadas', 'Como cambia una funcion respecto a su variable, derivadas basicas')">DERIVADAS</button>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-custom w-100" onclick="mostrarInfo('Limites', 'Comportamiento de una funcion cuando la variable se aproxima a un valor')">LIMITES</button>
+                    </div>
+                </div>
+                        
+                <div class="row g-4 mt-4">
+                    <div class="col-md-12">
+                        <div class="card" style="background-color: #ffe0ac">
+                            <p class="info">Tablas de Multiplicar</p>
+                            <ul class="nav nav-pills flex-wrap" id="tablaNav"></ul>
+                            <div id="tablaMultiplicar" class="d-flex flex-wrap justify-content-center mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+        </main>
+
+        <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="infoModalLabel">Informacion</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body" id="infoModalBody"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <audio id="sonidoC"><source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type='audio/ogg'></audio>
+        <audio id="sonidoI"><source src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg" type="audio/ogg"></audio>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            const sonidoC= document.getElementById('sonidoC')
+            const sonidoI= document.getElementById('sonidoi')
+
+            function mostrarInfo(titulo, contenido) {
+                const el= document.getElementById(id)
+                if(!el0) return;
+                el.classList.remove('show'); void el.offsetWidth;
+                if(correcto){el.innerText= 'Correcto!!'; sonidoC && sonidoC.play().catch(()=>{})}
+                else {el.innerText="Incorrecto"; sonidoI && sonidoI.play().catch(()=>{})}
+                el.classList.add('show') 
+            }
+
+            function operar(op){
+                const n1= parseFloat(document.getElementById('num1').value)
+                const n2= parseFloat(document.getElementById('num2').value)
+                const out= document.getElementById("resultadoOperacionm")
+                if(isNaN(n2)) {out.innerText="Ingresa Numeros" ;out.classList.add('show');return}
+                let res;
+                if(op==='+') res=n1+n2;
+                if(op==='-') res=n1-n2;
+                if(op==='*') res=n1*n2;
+                if(op==='/') res= (n2===0) ?"No se puede dividir entre cero": (n1/n2).toFixed(2)
+                out.innerText= "Resultado:" + res; out.classList.add('show')
+            }   
+            function sumar(){operar('+')}
+            function restar(){operar('-')}
+            function multiplicar(){operar('*')}
+            function dividir(){operar('/')}
+
+
+            let numeroSecreto= Math.floor(Math.random()*20) +1
+            function adivina(){
+                const interno= parseFloat(document.getElementById("guessNumber").value, 10)
+                const out= document.getElementById("resultadoAdivina")
+                if(isNaN(intento)){out.innerText="Ingresa un Numero" ;out.classList.add('show') ;return}
+                if(intento=== numeroSecreto){ out.innerText="Correcto!!" ;out.classList.add('show'); sonidoC && sonidoC.play().catch(()=>{})}
+                else if(intento < numeroSecreto){out.innerText="Demasiado Bajo" ;out.classList.add('show'); sonidoI && sonidoI.play().catch(()=>{})}
+                else{out.innerText="Demasiado Alto" ;out.classList.add('show'); sonidoI && sonidoI.play().catch(()=>{})}
+            }
+            function reiniciar(){
+                numeroSecreto= Math.floor(Math.random()*20)+1
+                document.getElementById("guessNumber").value=''
+                const out=document.getElementById("resultadoAdivina")
+                out.innerText=''
+                out.classList.remove('show')
+            }
+
+            let operacionMemoria=''
+            function generarM(){
+                const a=Math.floor(Math.random()*10)+1
+                const b=Math.floor(Math.random()*10)+1
+                memoriaResultado=a+b
+                document.getElementById("memoria").innerText='${a} + ${b}'
+                const out = document.getElementById("resultadoMemoria"); out.innerText=''; out.classList.remove('show')
+                document.getElementById("memoriaRespuesta").value=''
+            }
+            function verificarM(){
+                const r=parseInt(document.getElementById("memoriaRespuesta").value,10)
+                if(isNan(r)){ document.getElementById("resultadoMemoria").innerText="Ingresa un Numero"; document.getElementById("resultadoMemoria").classList.add('show'); return}
+                mostrarResultado('resultadoMemorua', r=== memoriaResultado)
+            }
+
+            let secuenciaActual= null
+            function generarE(){
+                const start=Math.floor(Math.random()*10)+1
+                const step =Math.floor(Math.random()*5)+1
+                secuenciaActual= start + 3*step
+                document.getElementById("secuencia").innerText='${satrt}, ${start+step}, ${start+2*step}, ?'
+                const out= document.getElementById("resultadoSecuencia"); out.innerText=''; out.classList.remove('show')
+                document.getElementById("secuencia").value=''
+            }
+            function verificarE(){
+                const r= parseInt(document.getElementById("secuencia").value,10)
+                if(isNaN(r)){ document.getElementById("resultadoSecuencia").innerText="Ingresa un Numero"; document.getElementById("resultadoSecuencia"),classList.add('show'); return}
+                mostrarResultado('resultadoSecuencia', r=== secuenciaActual)
+            }
+
+            const retos=[
+                {pregunta:"12 + 8=?", respueta:"20"},
+                {pregunta:"5 x 6=?", respueta:"30"},
+                {pregunta:"15 - 7=?", respueta:"8"},
+                {pregunta:"36 / 6=?", respueta:"6"},
+                {pregunta:"Numero primo entre 10 y 20", respueta:"11"},
+            ]
+            let retoActual= null
+            function generarD(){
+                retoActual = retos[Math.floor(Math.random()* retos.length)]
+                document.getElementById("reto").innerText= retoActual.pregunta
+                document.getElementById("respuesta").innerText=''
+                document.getElementById("resultadoReto").value=''
+            }
+            function verificarD(){
+                const r= document.getElementById("resultadoReto").value.trim()
+                     if(!r){ document.getElementById("respuesta").innerText="Ingresa una Respuesta"; document.getElementById("respuesta").classList.add('show');return}
+                        mostrarResultado('resultadoReto', r=== retoActual.respuesta)
+            }
+
+            let poblemaAlgebre= null
+            function generarA(){
+                const x=Math.floor(Math.random()*10)+1
+                const a=Math.floor(Math.random()*10)+1
+                const b=Math.floor(Math.random()*10)+1
+                poblemaAlgebra=x
+                document.getElementById("algebra").innerText='Resuelve: ${a}x + ${b} = ${a*x + b}'
+                document.getElementById("algebra").innerText=''
+                document.getElementById("resultadoAlgebra").vale=''
+            }
+            function verificarA(){
+                const r= parseInt(document.getElementById("algebra").value,10)
+                mostrarResultado('resultadoAlgebra', r=== poblemaAlgebra)
+            }
+
+            let problemaGeometria=null
+            function generarG(){
+                const lado=Math.floor(Math.random()*10)+1
+                problemaGeometria=lado*lado
+                document.getElementById("geo").innerText='Calcula el area de un cuadrado con lado de ${lado} unidades.'
+                document.getElementById("geo)").value=''
+                document.getElementById("resultadoGeometria").value=''
+            }
+            function verificarG(){
+                const r=parseInt(document.getElementById("geo").value,10)
+                mostrarResultado('resultadoGeometria', r=== problemaGeometria)
+            }
+
+            let problemaSignos=null
+            function generarS(){
+                const num1=(Math.random()<0.5 ? -1 :1)*(Math.floor(Math.random()*10)+1)
+                const num2=(Math.random()<0.5 ? -1 :1)*(Math.floor(Math.random()*10)+1)
+                problemasSignos= num1 * num2
+                document.getElementById("signos").innerText='Calcula: ${num1} x ${num2}'
+                document.getElementById("sinos").value=''
+                document.getElementById("resultadoSignos").value=''
+            }
+            function verificarS(){
+                const r=parseInt(document.getElementById("signos").value,10)
+                mostrarResultado('resultadoSignos', r=== problemaSignos)
+            }
+
+            let problemaDerivadas=null
+            function generarD(){
+                const coeficiente=Math.floor(Math.random()*10)+1
+                const esponente=Math.floor(Math.random()*5)+2
+                problemaDerivadas= coeficiente*esponente
+                document.getElementById("derivadas").innerText="Deriva: f(x)= ${coeficiente}x^${esponenre}"
+                document.getElementById("signos").value=''
+                document.getElementById("resultadoDerivadas").value=''          
+             }
+             function verificarD(){
+                const r=parseInt(document.getElementById("signos").value,10)
+                mostrarResultado('resultadoDeriavadas', r=== problemaDerivadas)
+             }
+
+             let problemaLimites=null
+             function generarL(){
+                const valor=Math.floor(Math.random()*10)+1
+                problemaLimites= valor
+                document.getElementById("limites").innerText= "Calcula: lim x->2 (3x + ${valor})"
+                document.getElementById("signos").value=''
+                document.getElementById("resultadoLimites").value=''
+             }
+             function verificarL(){
+                const r=parseInt(document.getElementById("signoz").value, 10)
+                mostrarResultado('resultadoLimites', r=== problemaLimites)
+             }
+
+             function mostrarInfo(titulo, texto){
+                document.getElementById("infoModalLabel").innerText=titulo
+                document.getElementById("infoModalBody").innerText=texto
+                const infoModal=new bootstrap.Modal (document.getElementById('infoModal'))
+             }
+
+             const tablaNav=document.getElementById("tabalNav")
+                for(let i=1; i<=10; i++){
+                    const li=document.createElement('li')
+                    li.className="nav-item"
+                    li.innerHTML='<a class="nav-link" href="#" onclick="mostrarTabla($(i))">Tabla del $(i)</a>'
+                    tablaNav.appendChild(li)
+                }
+                function mostrarTabla(n){
+                    const tablaMultiplicar=document.getElementById("tablaMultiplicar")
+                    tablaMultiplicar.innerHTML=''
+                    for(let i=1; i<=10; i++){
+                        conts =document.createElement('div')
+                        conts.className="tabla-card"
+                        conts.innerText='$(n) x $(i) = $(n*i)'
+                        tablaMultiplicar.appendChild(conts)
+                    }
+                }
+             
+            </script>
+    </body>
+</html>
